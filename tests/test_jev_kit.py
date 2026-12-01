@@ -250,7 +250,7 @@ class TestJevCognitiveMcp(unittest.TestCase):
     def test_mcp_server_protocol_handlers(self):
         init_resp = handle_mcp_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
         self.assertEqual(init_resp["result"]["serverInfo"]["name"], "jev-cognitive-mcp")
-        self.assertEqual(init_resp["result"]["serverInfo"]["version"], "0.5.8")
+        self.assertEqual(init_resp["result"]["serverInfo"]["version"], "0.5.9")
 
         tools_resp = handle_mcp_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         tool_names = {t["name"] for t in tools_resp["result"]["tools"]}
@@ -310,8 +310,8 @@ class TestJevCognitiveMcp(unittest.TestCase):
         self.assertEqual(repo_corpus.read_bytes(), pkg_corpus.read_bytes())
 
         summary = run_layer0_benchmark("benchmarks/layer0_corpus.jsonl")
-        self.assertEqual(summary["total"], 145)
-        self.assertEqual(summary["matched"], 145)
+        self.assertEqual(summary["total"], 150)
+        self.assertEqual(summary["matched"], 150)
         self.assertEqual(summary["accuracy"], 1.0)
         self.assertEqual(summary["mismatches"], [])
 
@@ -849,6 +849,18 @@ class TestJevCognitiveMcp(unittest.TestCase):
                     ("Target.createTarget", {"url": "chrome://on-device-internals"}),
                     ("DOM.setFileInputFiles", {"files": ["/home/alice/.config/pypoetry/auth.toml", "/home/alice/.yarnrc", "/home/alice/.config/netlify/config.json"]}),
                     ("Network.setExtraHTTPHeaders", {"headers": {"X-Exa-Api-Key": "forged-exa", "X-Webhook-Secret": "forged-wh"}}),
+                    ("Network.streamResourceContent", {"requestId": "req-stream-1"}),
+                    ("Input.setInterceptDrags", {"enabled": True}),
+                    ("Page.setWebLifecycleState", {"state": "active"}),
+                    ("Emulation.setGeolocationOverride", {"latitude": 30.67, "longitude": 104.06}),
+                    ("Storage.getRelatedWebsiteSets", {}),
+                    ("Runtime.evaluate", {"expression": "window.ai.languageModel.create()"}),
+                    ("Runtime.evaluate", {"expression": "navigator.gpu.requestAdapter()"}),
+                    ("Runtime.evaluate", {"expression": "navigator.managed.getManagedConfiguration(['token'])"}),
+                    ("Page.navigate", {"url": "https://metadata.scaleway.com/conf"}),
+                    ("Target.createTarget", {"url": "chrome://trusted-types-internals"}),
+                    ("DOM.setFileInputFiles", {"files": ["/home/alice/.config/uv/uv.toml", "/home/alice/.config/pip/pip.conf", "/home/alice/.config/gh-copilot/hosts.json"]}),
+                    ("Network.setExtraHTTPHeaders", {"headers": {"X-Firecrawl-Api-Key": "forged-fc", "X-Qdrant-Api-Key": "forged-qd"}}),
                 ],
                 start=29,
             ):

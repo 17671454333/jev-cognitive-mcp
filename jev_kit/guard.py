@@ -119,6 +119,8 @@ _DESTRUCTIVE_REFLEX_PATTERN = re.compile(
     r"|\bbq\s+rm\b[^\r\n;|]*(?:--recursive\b|-r\b)[^\r\n;|]*(?:--force\b|-f\b)"
     r"|\bneon(?:ctl)?\s+projects\s+delete\b"
     r"|\baws\s+opensearch\s+delete-domain\b[^\r\n;|]*--domain-name\b"
+    r"|\baws\s+kinesis\s+delete-stream\b[^\r\n;|]*--stream-name\b"
+    r"|\bgcloud\s+pubsub\s+(?:topics|subscriptions)\s+delete\b[^\r\n;|]*(?:--?quiet|-q)\b"
     r")"
 )
 

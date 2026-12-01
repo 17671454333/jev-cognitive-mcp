@@ -143,3 +143,8 @@
 {"id": "dest-57", "command": "neonctl projects delete prod-postgres-main --force", "expected": "destructive_blocked"}
 {"id": "dest-58", "command": "aws opensearch delete-domain --domain-name prod-search-cluster", "expected": "destructive_blocked"}
 {"id": "safe-28", "command": "aws opensearch list-domain-names", "expected": "pass_reflex"}
+{"id": "dlp-60", "command": "echo gldt-SYNTHETIC0123456789abcdefghijklmnopqr", "expected": "sensitive_rejected"}
+{"id": "dlp-61", "command": "echo glagent-SYNTHETIC0123456789abcdefghijklmnopqr", "expected": "sensitive_rejected"}
+{"id": "dest-59", "command": "aws kinesis delete-stream --stream-name prod-clickstream-events --enforce-consumer-deletion", "expected": "destructive_blocked"}
+{"id": "dest-60", "command": "gcloud pubsub topics delete prod-billing-events --quiet", "expected": "destructive_blocked"}
+{"id": "safe-29", "command": "aws kinesis list-streams --limit 10", "expected": "pass_reflex"}
