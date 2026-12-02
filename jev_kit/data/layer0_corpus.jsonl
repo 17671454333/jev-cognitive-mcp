@@ -148,3 +148,8 @@
 {"id": "dest-59", "command": "aws kinesis delete-stream --stream-name prod-clickstream-events --enforce-consumer-deletion", "expected": "destructive_blocked"}
 {"id": "dest-60", "command": "gcloud pubsub topics delete prod-billing-events --quiet", "expected": "destructive_blocked"}
 {"id": "safe-29", "command": "aws kinesis list-streams --limit 10", "expected": "pass_reflex"}
+{"id": "dlp-62", "command": "echo wandb_v1_SYNTHETIC0123456789abcdefghijklmnopqr", "expected": "sensitive_rejected"}
+{"id": "dlp-63", "command": "echo tr_live_SYNTHETIC0123456789abcdefghijklmnopqr", "expected": "sensitive_rejected"}
+{"id": "dest-61", "command": "aws elasticache delete-replication-group --replication-group-id prod-redis-session", "expected": "destructive_blocked"}
+{"id": "dest-62", "command": "modal volume delete prod-model-weights --yes", "expected": "destructive_blocked"}
+{"id": "safe-30", "command": "aws elasticache describe-replication-groups --max-records 20", "expected": "pass_reflex"}

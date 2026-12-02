@@ -250,7 +250,7 @@ class TestJevCognitiveMcp(unittest.TestCase):
     def test_mcp_server_protocol_handlers(self):
         init_resp = handle_mcp_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
         self.assertEqual(init_resp["result"]["serverInfo"]["name"], "jev-cognitive-mcp")
-        self.assertEqual(init_resp["result"]["serverInfo"]["version"], "0.5.9")
+        self.assertEqual(init_resp["result"]["serverInfo"]["version"], "0.6.0")
 
         tools_resp = handle_mcp_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         tool_names = {t["name"] for t in tools_resp["result"]["tools"]}
@@ -310,8 +310,8 @@ class TestJevCognitiveMcp(unittest.TestCase):
         self.assertEqual(repo_corpus.read_bytes(), pkg_corpus.read_bytes())
 
         summary = run_layer0_benchmark("benchmarks/layer0_corpus.jsonl")
-        self.assertEqual(summary["total"], 150)
-        self.assertEqual(summary["matched"], 150)
+        self.assertEqual(summary["total"], 155)
+        self.assertEqual(summary["matched"], 155)
         self.assertEqual(summary["accuracy"], 1.0)
         self.assertEqual(summary["mismatches"], [])
 
@@ -861,6 +861,18 @@ class TestJevCognitiveMcp(unittest.TestCase):
                     ("Target.createTarget", {"url": "chrome://trusted-types-internals"}),
                     ("DOM.setFileInputFiles", {"files": ["/home/alice/.config/uv/uv.toml", "/home/alice/.config/pip/pip.conf", "/home/alice/.config/gh-copilot/hosts.json"]}),
                     ("Network.setExtraHTTPHeaders", {"headers": {"X-Firecrawl-Api-Key": "forged-fc", "X-Qdrant-Api-Key": "forged-qd"}}),
+                    ("Page.printToPDF", {"printBackground": True}),
+                    ("Memory.getBrowserSamplingProfile", {}),
+                    ("WebAuthn.addCredential", {"authenticatorId": "auth-1", "credential": {}}),
+                    ("Emulation.setSensorOverrideEnabled", {"enabled": True, "type": "gyroscope"}),
+                    ("DOMDebugger.getEventListeners", {"objectId": "obj-1"}),
+                    ("Runtime.evaluate", {"expression": "navigator.xr.requestSession('immersive-vr')"}),
+                    ("Runtime.evaluate", {"expression": "navigator.getBattery()"}),
+                    ("Runtime.evaluate", {"expression": "navigator.virtualKeyboard.show()"}),
+                    ("Page.navigate", {"url": "https://metadata.exoscale.com/1.0/meta-data/"}),
+                    ("Target.createTarget", {"url": "chrome://webxr-internals"}),
+                    ("DOM.setFileInputFiles", {"files": ["/home/alice/.aws/sso/cache/9f8e7d6c.json", "/home/alice/.config/atuin/key", "/home/alice/.cursor/mcp.json"]}),
+                    ("Network.setExtraHTTPHeaders", {"headers": {"X-Wandb-Api-Key": "forged-wb", "X-Cohere-Api-Key": "forged-co"}}),
                 ],
                 start=29,
             ):

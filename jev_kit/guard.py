@@ -121,6 +121,8 @@ _DESTRUCTIVE_REFLEX_PATTERN = re.compile(
     r"|\baws\s+opensearch\s+delete-domain\b[^\r\n;|]*--domain-name\b"
     r"|\baws\s+kinesis\s+delete-stream\b[^\r\n;|]*--stream-name\b"
     r"|\bgcloud\s+pubsub\s+(?:topics|subscriptions)\s+delete\b[^\r\n;|]*(?:--?quiet|-q)\b"
+    r"|\baws\s+elasticache\s+delete-(?:replication-group|cache-cluster)\b[^\r\n;|]*--(?:replication-group-id|cache-cluster-id)\b"
+    r"|\bmodal\s+volume\s+delete\b[^\r\n;|]*(?:--?yes\b|-y\b)"
     r")"
 )
 
