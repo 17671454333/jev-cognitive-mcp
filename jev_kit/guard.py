@@ -123,6 +123,8 @@ _DESTRUCTIVE_REFLEX_PATTERN = re.compile(
     r"|\bgcloud\s+pubsub\s+(?:topics|subscriptions)\s+delete\b[^\r\n;|]*(?:--?quiet|-q)\b"
     r"|\baws\s+elasticache\s+delete-(?:replication-group|cache-cluster)\b[^\r\n;|]*--(?:replication-group-id|cache-cluster-id)\b"
     r"|\bmodal\s+volume\s+delete\b[^\r\n;|]*(?:--?yes\b|-y\b)"
+    r"|\bgcloud\s+redis\s+instances\s+delete\b[^\r\n;|]*(?:--?quiet|-q)\b"
+    r"|\baz\s+redis\s+delete\b[^\r\n;|]*(?:--?yes|-y)\b"
     r")"
 )
 

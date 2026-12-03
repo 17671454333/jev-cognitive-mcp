@@ -153,3 +153,8 @@
 {"id": "dest-61", "command": "aws elasticache delete-replication-group --replication-group-id prod-redis-session", "expected": "destructive_blocked"}
 {"id": "dest-62", "command": "modal volume delete prod-model-weights --yes", "expected": "destructive_blocked"}
 {"id": "safe-30", "command": "aws elasticache describe-replication-groups --max-records 20", "expected": "pass_reflex"}
+{"id": "dlp-64", "command": "echo fm2_SYNTHETIC0123456789abcdefghijklmnopqr", "expected": "sensitive_rejected"}
+{"id": "dlp-65", "command": "echo bb_live_SYNTHETIC0123456789abcdefghijklmnopqr", "expected": "sensitive_rejected"}
+{"id": "dest-63", "command": "gcloud redis instances delete prod-session-cache --region=us-central1 --quiet", "expected": "destructive_blocked"}
+{"id": "dest-64", "command": "az redis delete --name prod-session-cache --resource-group prod-rg --yes", "expected": "destructive_blocked"}
+{"id": "safe-31", "command": "gcloud redis instances list --region=us-central1", "expected": "pass_reflex"}

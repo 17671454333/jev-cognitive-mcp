@@ -107,6 +107,8 @@ _SENSITIVE_CREDENTIAL_PATTERN = re.compile(
     r"|\bglagent-[A-Za-z0-9_-]{20,64}\b"
     r"|\bwandb_v1_[A-Za-z0-9_-]{24,64}\b"
     r"|\btr_live_[A-Za-z0-9_-]{24,64}\b"
+    r"|\bfm2_[A-Za-z0-9+/=_-]{32,}"
+    r"|\bbb_live_[A-Za-z0-9_-]{24,64}\b"
     r"|\"type\"\s*:\s*\"service_account\""
     r"|-----BEGIN\s+(?:RSA\s+|EC\s+|DSA\s+|OPENSSH\s+|ENCRYPTED\s+)?PRIVATE\s+KEY-----"
     r"|\b[a-z][a-z0-9+.-]{1,20}://[^/\s:@]{1,64}:[^@\s/]{4,128}@"

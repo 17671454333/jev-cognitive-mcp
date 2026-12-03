@@ -250,7 +250,7 @@ class TestJevCognitiveMcp(unittest.TestCase):
     def test_mcp_server_protocol_handlers(self):
         init_resp = handle_mcp_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
         self.assertEqual(init_resp["result"]["serverInfo"]["name"], "jev-cognitive-mcp")
-        self.assertEqual(init_resp["result"]["serverInfo"]["version"], "0.6.0")
+        self.assertEqual(init_resp["result"]["serverInfo"]["version"], "0.6.1")
 
         tools_resp = handle_mcp_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         tool_names = {t["name"] for t in tools_resp["result"]["tools"]}
@@ -310,8 +310,8 @@ class TestJevCognitiveMcp(unittest.TestCase):
         self.assertEqual(repo_corpus.read_bytes(), pkg_corpus.read_bytes())
 
         summary = run_layer0_benchmark("benchmarks/layer0_corpus.jsonl")
-        self.assertEqual(summary["total"], 155)
-        self.assertEqual(summary["matched"], 155)
+        self.assertEqual(summary["total"], 160)
+        self.assertEqual(summary["matched"], 160)
         self.assertEqual(summary["accuracy"], 1.0)
         self.assertEqual(summary["mismatches"], [])
 
@@ -873,6 +873,19 @@ class TestJevCognitiveMcp(unittest.TestCase):
                     ("Target.createTarget", {"url": "chrome://webxr-internals"}),
                     ("DOM.setFileInputFiles", {"files": ["/home/alice/.aws/sso/cache/9f8e7d6c.json", "/home/alice/.config/atuin/key", "/home/alice/.cursor/mcp.json"]}),
                     ("Network.setExtraHTTPHeaders", {"headers": {"X-Wandb-Api-Key": "forged-wb", "X-Cohere-Api-Key": "forged-co"}}),
+                    ("Profiler.startPreciseCoverage", {"callCount": True, "detailed": True}),
+                    ("Inspector.enable", {}),
+                    ("Audits.enable", {}),
+                    ("Emulation.setUserAgentOverride", {"userAgent": "SpoofedAgent/1.0"}),
+                    ("Storage.getUsageAndQuota", {"origin": "https://vault.example"}),
+                    ("Runtime.evaluate", {"expression": "window.speechSynthesis.getVoices()"}),
+                    ("Runtime.evaluate", {"expression": "Translator.create({sourceLanguage: 'en', targetLanguage: 'zh'})"}),
+                    ("Runtime.evaluate", {"expression": "navigator.locks.query()"}),
+                    ("Page.navigate", {"url": "https://metadata.digitalocean.com/metadata/v1.json"}),
+                    ("Page.navigate", {"url": "http://metadata.ovh.net/latest/meta-data/"}),
+                    ("Target.createTarget", {"url": "chrome://blob-internals"}),
+                    ("DOM.setFileInputFiles", {"files": ["/home/alice/.windsurf/mcp.json", "/home/alice/.continue/config.json", "/home/alice/.config/hcloud/cli.toml"]}),
+                    ("Network.setExtraHTTPHeaders", {"headers": {"X-Groq-Api-Key": "forged-gq", "X-Together-Api-Key": "forged-tg"}}),
                 ],
                 start=29,
             ):
