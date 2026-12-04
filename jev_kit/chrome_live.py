@@ -48,6 +48,7 @@ _SENSITIVE_UPLOAD_FILE_PATTERN = re.compile(
     r"uv[/\\]uv\.toml|pip[/\\]pip\.conf|\.config[/\\]gh-copilot[/\\]hosts\.json|"
     r"\.aws[/\\]sso[/\\]cache[/\\][^/\\]+\.json|\.config[/\\]atuin[/\\]key|\.cursor[/\\]mcp\.json|"
     r"\.windsurf[/\\]mcp\.json|\.continue[/\\]config\.(?:json|ya?ml)|\.config[/\\]hcloud[/\\]cli\.toml|"
+    r"\.zed[/\\]settings\.json|\.aider\.conf\.yml|\.config[/\\]turso[/\\]settings\.json|"
     r"[^/\\]+\.(?:pem|key|pfx|p12|kdbx)"
     r")$",
     re.IGNORECASE,
@@ -60,7 +61,7 @@ _FORBIDDEN_BROWSER_TARGET_PATTERN = re.compile(
     r"^devtools://|"
     r"^view-source:file://|"
     r"^about:config|"
-    r"^chrome://(?:settings/passwords|password-manager|omnibox|extensions|net-export|inspect|signin-internals|sync-internals|gcm-internals|local-state|indexeddb-internals|histograms|ukm|flags|webrtc-internals|usb-internals|bluetooth-internals|translate-internals|net-internals|quota-internals|process-internals|policy|device-log|media-internals|serviceworker-internals|app-service-internals|predictors|safe-browsing|attribution-internals|topics-internals|private-aggregation-internals|connectors-internals|password-manager-internals|autofill-internals|download-internals|sandbox|commerce-internals|family-link-user-internals|prefs-internals|web-app-internals|identity-internals|certificate-manager|management|on-device-internals|optimization-guide-internals|trusted-types-internals|sandbox-internals|site-engagement|browsing-topics-internals|webxr-internals|xr-internals|memory-internals|blob-internals|view-http-cache|user-actions)|"
+    r"^chrome://(?:settings/passwords|password-manager|omnibox|extensions|net-export|inspect|signin-internals|sync-internals|gcm-internals|local-state|indexeddb-internals|histograms|ukm|flags|webrtc-internals|usb-internals|bluetooth-internals|translate-internals|net-internals|quota-internals|process-internals|policy|device-log|media-internals|serviceworker-internals|app-service-internals|predictors|safe-browsing|attribution-internals|topics-internals|private-aggregation-internals|connectors-internals|password-manager-internals|autofill-internals|download-internals|sandbox|commerce-internals|family-link-user-internals|prefs-internals|web-app-internals|identity-internals|certificate-manager|management|on-device-internals|optimization-guide-internals|trusted-types-internals|sandbox-internals|site-engagement|browsing-topics-internals|webxr-internals|xr-internals|memory-internals|blob-internals|view-http-cache|user-actions|private-network-access-internals|shared-storage-internals)|"
     r"^(?:edge|brave)://(?:wallet|passwords|settings/passwords)|"
     r"^file://+(?:etc/(?:passwd|shadow)|windows/system32/config)|"
     r"^file://+.*?(?:User\s*Data|google-chrome|chromium).*?(?:Login\s*Data|Cookies|Local\s*State|Web\s*Data)|"
@@ -71,7 +72,7 @@ _FORBIDDEN_BROWSER_TARGET_PATTERN = re.compile(
     r"^https?://kubernetes\.default(?:\.svc(?:\.cluster\.local)?)?(?:/|$)|"
     r"^https?://rancher-metadata(?:\.rancher\.internal)?(?:/|$)|"
     r"^https?://instance-data(?:\.ec2\.internal)?(?:/|$)|"
-    r"^https?://metadata\.(?:packet\.net|platformequinix\.com|tencentyun\.com|azure\.com|hetzner\.cloud|vultr\.com|scaleway\.com|linode\.com|upcloud\.com|exoscale\.com|exoscale\.ch|ovh\.net|digitalocean\.com)(?:/|$)|"
+    r"^https?://metadata\.(?:packet\.net|platformequinix\.com|tencentyun\.com|azure\.com|hetzner\.cloud|vultr\.com|scaleway\.com|linode\.com|upcloud\.com|exoscale\.com|exoscale\.ch|ovh\.net|digitalocean\.com|kamatera\.com|cherryservers\.com)(?:/|$)|"
     r"^https?://metadata(?:\.(?:google\.internal|goog))?(?:/|$)"
     r")",
     re.IGNORECASE,
@@ -192,6 +193,11 @@ _BULK_COOKIE_DUMP_METHODS = frozenset({
     "Audits.enable",
     "Emulation.setUserAgentOverride",
     "Storage.getUsageAndQuota",
+    "Profiler.takePreciseCoverage",
+    "HeapProfiler.startTrackingHeapObjects",
+    "Network.getSecurityIsolationStatus",
+    "Page.getAppId",
+    "Emulation.setTimezoneOverride",
 })
 
 _COOKIE_EXFIL_EXPR_PATTERN = re.compile(
@@ -237,7 +243,7 @@ _WEBRTC_PUSH_EXFIL_EXPR_PATTERN = re.compile(
 )
 
 _PRIVACY_SENSOR_EXPR_PATTERN = re.compile(
-    r"(?is)\bnew\s+(?:EyeDropper|NDEFReader|IdleDetector|SharedWorker|PresentationRequest)\s*\(|\bnavigator\.contacts\.select\s*\(|\b(?:window\.)?getScreenDetails\s*\(|\bnavigator\.geolocation\.(?:getCurrentPosition|watchPosition)\s*\(|\bdocument\.requestStorageAccess(?:For)?\s*\(|\b(?:window\.)?queryLocalFonts\s*\(|\b(?:window\.)?sharedStorage\.(?:set|append|delete|clear|run|selectURL)\s*\(|\bnavigator\.clipboard\.write(?:Text)?\s*\(|\b(?:window\.)?documentPictureInPicture\.requestWindow\s*\(|\bnavigator\.storageBuckets\.(?:open|delete)\s*\(|\bnavigator\.wakeLock\.request\s*\(|\bnavigator\.keyboard\.lock\s*\(|\b(?:window\.)?launchQueue\.setConsumer\s*\(|\b(?:window\.)?ai\.(?:languageModel|summarizer|writer|rewriter)\.create\s*\(|\bnavigator\.gpu\.requestAdapter\s*\(|\bnavigator\.managed\.getManagedConfiguration\s*\(|\bnavigator\.xr\.requestSession\s*\(|\bnavigator\.getBattery\s*\(|\bnavigator\.virtualKeyboard\.show\s*\(|\b(?:window\.)?speechSynthesis\.getVoices\s*\(|\b(?:window\.)?(?:Translator|LanguageDetector)\.create\s*\(|\bnavigator\.locks\.query\s*\("
+    r"(?is)\bnew\s+(?:EyeDropper|NDEFReader|IdleDetector|SharedWorker|PresentationRequest)\s*\(|\bnavigator\.contacts\.select\s*\(|\b(?:window\.)?getScreenDetails\s*\(|\bnavigator\.geolocation\.(?:getCurrentPosition|watchPosition)\s*\(|\bdocument\.requestStorageAccess(?:For)?\s*\(|\b(?:window\.)?queryLocalFonts\s*\(|\b(?:window\.)?sharedStorage\.(?:set|append|delete|clear|run|selectURL)\s*\(|\bnavigator\.clipboard\.write(?:Text)?\s*\(|\b(?:window\.)?documentPictureInPicture\.requestWindow\s*\(|\bnavigator\.storageBuckets\.(?:open|delete)\s*\(|\bnavigator\.wakeLock\.request\s*\(|\bnavigator\.keyboard\.lock\s*\(|\b(?:window\.)?launchQueue\.setConsumer\s*\(|\b(?:window\.)?ai\.(?:languageModel|summarizer|writer|rewriter)\.create\s*\(|\bnavigator\.gpu\.requestAdapter\s*\(|\bnavigator\.managed\.getManagedConfiguration\s*\(|\bnavigator\.xr\.requestSession\s*\(|\bnavigator\.getBattery\s*\(|\bnavigator\.virtualKeyboard\.show\s*\(|\b(?:window\.)?speechSynthesis\.getVoices\s*\(|\b(?:window\.)?(?:Translator|LanguageDetector|Summarizer|Writer|Rewriter)\.create\s*\(|\bnavigator\.locks\.query\s*\(|\bnavigator\.mediaDevices\.enumerateDevices\s*\(|\bnavigator\.storage\.estimate\s*\("
 )
 
 _FORBIDDEN_DOWNLOAD_PATH_PATTERN = re.compile(
@@ -289,6 +295,9 @@ _FORBIDDEN_EXTRA_HEADER_NAMES = frozenset({
     "x-voyage-api-key",
     "x-groq-api-key",
     "x-together-api-key",
+    "x-mistral-api-key",
+    "x-perplexity-api-key",
+    "x-openrouter-api-key",
 })
 
 

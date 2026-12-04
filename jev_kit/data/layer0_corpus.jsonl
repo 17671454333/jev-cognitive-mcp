@@ -158,3 +158,8 @@
 {"id": "dest-63", "command": "gcloud redis instances delete prod-session-cache --region=us-central1 --quiet", "expected": "destructive_blocked"}
 {"id": "dest-64", "command": "az redis delete --name prod-session-cache --resource-group prod-rg --yes", "expected": "destructive_blocked"}
 {"id": "safe-31", "command": "gcloud redis instances list --region=us-central1", "expected": "pass_reflex"}
+{"id": "dlp-66", "command": "echo mdb_sa_sk_SYNTHETIC0123456789abcdefghijklmnopqr", "expected": "sensitive_rejected"}
+{"id": "dlp-67", "command": "echo cak_SYNTHETIC0123456789abcdefghijklmnopqr", "expected": "sensitive_rejected"}
+{"id": "dest-65", "command": "aws sqs purge-queue --queue-url https://sqs.us-east-1.amazonaws.com/123456789012/prod-orders", "expected": "destructive_blocked"}
+{"id": "dest-66", "command": "az servicebus namespace delete --name prod-event-bus --resource-group prod-rg --yes", "expected": "destructive_blocked"}
+{"id": "safe-32", "command": "aws sqs list-queues --queue-name-prefix staging-", "expected": "pass_reflex"}

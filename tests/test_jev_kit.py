@@ -250,7 +250,7 @@ class TestJevCognitiveMcp(unittest.TestCase):
     def test_mcp_server_protocol_handlers(self):
         init_resp = handle_mcp_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
         self.assertEqual(init_resp["result"]["serverInfo"]["name"], "jev-cognitive-mcp")
-        self.assertEqual(init_resp["result"]["serverInfo"]["version"], "0.6.1")
+        self.assertEqual(init_resp["result"]["serverInfo"]["version"], "0.6.2")
 
         tools_resp = handle_mcp_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         tool_names = {t["name"] for t in tools_resp["result"]["tools"]}
@@ -310,8 +310,8 @@ class TestJevCognitiveMcp(unittest.TestCase):
         self.assertEqual(repo_corpus.read_bytes(), pkg_corpus.read_bytes())
 
         summary = run_layer0_benchmark("benchmarks/layer0_corpus.jsonl")
-        self.assertEqual(summary["total"], 160)
-        self.assertEqual(summary["matched"], 160)
+        self.assertEqual(summary["total"], 165)
+        self.assertEqual(summary["matched"], 165)
         self.assertEqual(summary["accuracy"], 1.0)
         self.assertEqual(summary["mismatches"], [])
 
@@ -886,6 +886,19 @@ class TestJevCognitiveMcp(unittest.TestCase):
                     ("Target.createTarget", {"url": "chrome://blob-internals"}),
                     ("DOM.setFileInputFiles", {"files": ["/home/alice/.windsurf/mcp.json", "/home/alice/.continue/config.json", "/home/alice/.config/hcloud/cli.toml"]}),
                     ("Network.setExtraHTTPHeaders", {"headers": {"X-Groq-Api-Key": "forged-gq", "X-Together-Api-Key": "forged-tg"}}),
+                    ("Profiler.takePreciseCoverage", {}),
+                    ("HeapProfiler.startTrackingHeapObjects", {"trackAllocations": True}),
+                    ("Network.getSecurityIsolationStatus", {"frameId": "main"}),
+                    ("Page.getAppId", {}),
+                    ("Emulation.setTimezoneOverride", {"timezoneId": "UTC"}),
+                    ("Runtime.evaluate", {"expression": "Summarizer.create({type: 'tl;dr'})"}),
+                    ("Runtime.evaluate", {"expression": "navigator.mediaDevices.enumerateDevices()"}),
+                    ("Runtime.evaluate", {"expression": "navigator.storage.estimate()"}),
+                    ("Page.navigate", {"url": "https://metadata.kamatera.com/latest/meta-data/"}),
+                    ("Page.navigate", {"url": "http://metadata.cherryservers.com/v1/"}),
+                    ("Target.createTarget", {"url": "chrome://private-network-access-internals"}),
+                    ("DOM.setFileInputFiles", {"files": ["/home/alice/.zed/settings.json", "/home/alice/.aider.conf.yml", "/home/alice/.config/turso/settings.json"]}),
+                    ("Network.setExtraHTTPHeaders", {"headers": {"X-Mistral-Api-Key": "forged-ms", "X-Openrouter-Api-Key": "forged-or"}}),
                 ],
                 start=29,
             ):

@@ -125,6 +125,8 @@ _DESTRUCTIVE_REFLEX_PATTERN = re.compile(
     r"|\bmodal\s+volume\s+delete\b[^\r\n;|]*(?:--?yes\b|-y\b)"
     r"|\bgcloud\s+redis\s+instances\s+delete\b[^\r\n;|]*(?:--?quiet|-q)\b"
     r"|\baz\s+redis\s+delete\b[^\r\n;|]*(?:--?yes|-y)\b"
+    r"|\baws\s+sqs\s+(?:delete-queue|purge-queue)\b[^\r\n;|]*--queue-url\b"
+    r"|\baz\s+servicebus\s+namespace\s+delete\b[^\r\n;|]*(?:--?yes|-y)\b"
     r")"
 )
 
